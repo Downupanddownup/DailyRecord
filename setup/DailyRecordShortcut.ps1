@@ -16,25 +16,31 @@ $projectRoot   = Split-Path -Parent $setupDir
 $openScript    = Join-Path $projectRoot 'script\Open-DailyRecord.ps1'
 $scriptDir     = Split-Path -Parent $openScript
 $settingsPath  = Join-Path $scriptDir 'settings.ini'
+$launcherScript = Join-Path $scriptDir 'Launch-DailyRecord.vbs'
+$iconPath      = Join-Path $scriptDir 'DailyRecord.ico'
 $programsDir   = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs'
 $shortcutPath  = Join-Path $programsDir '当日记录.lnk'
-$powershellExe = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+$wscriptExe    = Join-Path $env:SystemRoot 'System32\wscript.exe'
 
 function Install-Shortcut {
-    if (-not (Test-Path -LiteralPath $openScript))  { throw ('主脚本不存在：' + $openScript) }
-    if (-not (Test-Path -LiteralPath $programsDir)) { throw ('开始菜单目录不存在：' + $programsDir) }
+    if (-not (Test-Path -LiteralPath $openScript))     { throw ('主脚本不存在：' + $openScript) }
+    if (-not (Test-Path -LiteralPath $launcherScript)) { throw ('启动壳不存在：' + $launcherScript) }
+    if (-not (Test-Path -LiteralPath $iconPath))       { throw ('图标不存在：' + $iconPath) }
+    if (-not (Test-Path -LiteralPath $programsDir))    { throw ('开始菜单目录不存在：' + $programsDir) }
 
     $shell = New-Object -ComObject WScript.Shell
     $shortcut = $shell.CreateShortcut($shortcutPath)
-    $shortcut.TargetPath       = $powershellExe
-    $shortcut.Arguments        = '-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $openScript + '"'
+    $shortcut.TargetPath       = $wscriptExe
+    $shortcut.Arguments        = '"' + $launcherScript + '"'
     $shortcut.WorkingDirectory = $scriptDir
+    $shortcut.IconLocation     = $iconPath + ',0'
     $shortcut.Description      = '打开当日记录'
     $shortcut.Save()
 
     Write-Host ''
     Write-Host ('已创建：' + $shortcutPath)
-    Write-Host ('指向  ：' + $openScript)
+    Write-Host ('指向  ：' + $launcherScript + '（wscript 隐藏窗口）')
+    Write-Host ('图标  ：' + $iconPath)
     Write-Host '验证  ：Win+S 输入「当日」，第一项就是这个入口。'
 }
 

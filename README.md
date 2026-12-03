@@ -31,10 +31,12 @@ Path=D:\PersonWorkSpace\AiProcessEditor\release\ai-process-editor.exe
 ## 目录
 
 ```
-script\  Open-DailyRecord.ps1   唯一的日常动作：打开当日记录
-         settings.ini           本机配置（不入库）
+script\  Open-DailyRecord.ps1    唯一的日常动作：打开当日记录
+         Launch-DailyRecord.vbs  无窗口启动壳（快捷方式 → wscript → 这里）
+         DailyRecord.ico         快捷方式图标
+         settings.ini            本机配置（不入库）
 setup\   DailyRecordShortcut.ps1 建/拆开始菜单入口
-         安装.bat / 卸载.bat     双击入口
+         安装.bat / 卸载.bat      双击入口
 ```
 
 数据侧的 `need\` 是编辑器的"仓库根"标记，让左侧目录树停在整库而不是某个月。
