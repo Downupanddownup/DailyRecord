@@ -1,0 +1,8 @@
+# IDE
+.idea/
+
+# AI-Process 需求沟通过程文件，只在本机保留
+need/
+
+# 本机生成的配置（含本机绝对路径），首次运行会重建
+script/settings.ini
